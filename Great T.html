@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<!-- saved from url=(0026)https://great.thug4ff.com/ -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Great THUG</title>
+
+    <link rel="icon" type="image/png" href="https://great.thug4ff.com/assets/cursor.gif">
+
+    <link rel="stylesheet" href="./Great T_files/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Great T_files/css2" rel="stylesheet">
+    
+    <!-- Styles supplémentaires -->
+    <link rel="stylesheet" href="./Great T_files/style.css">
+
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            cursor: url("assets/cursor.gif") 8 8, auto;
+            overflow-x: hidden;
+        }
+
+        video#background {
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            max-height: 100vh;
+            filter: brightness(0.8) contrast(1.2);
+        }
+
+        .overlay {
+            position: fixed;
+            width: 100%; 
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(226, 53, 53, 0.3) 100%);
+            z-index: 0;
+        }
+
+        .content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            z-index: 1;
+            padding: 20px;
+            max-width: 90%;
+            margin: auto;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.5s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .avatar-container {
+            position: relative;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 25px rgba(226, 53, 53, 0.8);
+            animation: avatarGlow 3s ease-in-out infinite alternate;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(226, 53, 53, 1);
+        }
+
+        /* Effet de peinture éclaboussée */
+        .paint-splash {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .paint-drop {
+            position: absolute;
+            background: radial-gradient(circle, rgba(226, 53, 53, 0.8) 0%, rgba(226, 53, 53, 0.4) 70%, transparent 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: paintSplash 3s ease-out infinite;
+            filter: blur(0.5px);
+        }
+
+        .paint-drop:nth-child(odd) {
+            background: radial-gradient(circle, rgba(255, 77, 77, 0.9) 0%, rgba(226, 53, 53, 0.5) 70%, transparent 100%);
+            border-radius: 40% 60% 60% 40% / 50% 50% 50% 50%;
+        }
+
+        .paint-drop:nth-child(3n) {
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.7) 0%, rgba(226, 53, 53, 0.3) 70%, transparent 100%);
+            border-radius: 60% 40% 40% 60% / 50% 50% 50% 50%;
+        }
+
+        .paint-drop:nth-child(1) {
+            width: 40px;
+            height: 35px;
+            top: 20px;
+            left: 30px;
+            animation-delay: 0s;
+        }
+
+        .paint-drop:nth-child(2) {
+            width: 25px;
+            height: 30px;
+            top: 60px;
+            right: 25px;
+            animation-delay: 0.2s;
+        }
+
+        .paint-drop:nth-child(3) {
+            width: 35px;
+            height: 28px;
+            bottom: 40px;
+            left: 40px;
+            animation-delay: 0.4s;
+        }
+
+        .paint-drop:nth-child(4) {
+            width: 30px;
+            height: 32px;
+            bottom: 20px;
+            right: 35px;
+            animation-delay: 0.6s;
+        }
+
+        .paint-drop:nth-child(5) {
+            width: 20px;
+            height: 25px;
+            top: 45px;
+            left: 10px;
+            animation-delay: 0.8s;
+        }
+
+        .paint-drop:nth-child(6) {
+            width: 28px;
+            height: 30px;
+            top: 15px;
+            right: 10px;
+            animation-delay: 1s;
+        }
+
+        .paint-drop:nth-child(7) {
+            width: 22px;
+            height: 26px;
+            bottom: 60px;
+            left: 15px;
+            animation-delay: 1.2s;
+        }
+
+        .paint-drop:nth-child(8) {
+            width: 32px;
+            height: 29px;
+            bottom: 10px;
+            right: 15px;
+            animation-delay: 1.4s;
+        }
+
+        @keyframes paintSplash {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                transform: scale(1.2) rotate(45deg);
+                opacity: 1;
+            }
+            40% {
+                transform: scale(1) rotate(90deg);
+                opacity: 0.8;
+            }
+            60% {
+                transform: scale(1.1) rotate(135deg);
+                opacity: 0.6;
+            }
+            80% {
+                transform: scale(0.9) rotate(180deg);
+                opacity: 0.4;
+            }
+            100% {
+                transform: scale(0.8) rotate(225deg);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes avatarGlow {
+            0% { 
+                box-shadow: 0 0 25px rgba(226, 53, 53, 0.8);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(226, 53, 53, 1), 0 0 50px rgba(226, 53, 53, 0.5);
+                transform: scale(1.02);
+            }
+            100% { 
+                box-shadow: 0 0 25px rgba(226, 53, 53, 0.8);
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+            animation: titleReveal 2s ease-out 1s both;
+            background: linear-gradient(45deg, #ffffff, #ff4d4d, #ffffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleReveal 2s ease-out 1s both, gradientShift 4s ease-in-out infinite;
+        }
+
+        @keyframes titleReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        p {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 5px rgba(226, 53, 53, 0.7);
+            animation: citationFade 2s ease-out 1.5s both;
+            position: relative;
+        }
+
+        p::before {
+            content: '"';
+            font-size: 2rem;
+            color: #ff4d4d;
+            position: absolute;
+            left: -20px;
+            top: -5px;
+            animation: quotePulse 2s ease-in-out infinite;
+        }
+
+        p::after {
+            content: '"';
+            font-size: 2rem;
+            color: #ff4d4d;
+            position: absolute;
+            right: -20px;
+            bottom: -5px;
+            animation: quotePulse 2s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes citationFade {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes quotePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .socials {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            animation: socialsSlide 2s ease-out 2s both;
+        }
+
+        @keyframes socialsSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .socials a {
+            color: white;
+            font-size: 1.8rem;
+            display: inline-block;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .socials a:hover {
+            transform: translateY(-8px) scale(1.2) rotate(5deg);
+            color: #ff4d4d;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(226, 53, 53, 0.4);
+        }
+
+        .socials a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: scale(0);
+            transition: transform 0.3s ease;
+        }
+
+        .socials a:hover::before {
+            transform: scale(1);
+        }
+
+        .intro {
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Serif Text', serif;
+            z-index: 2000;
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .intro-text {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.8rem;
+            cursor: pointer;
+            animation: introPulse 2s infinite;
+            text-align: center;
+            padding: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .intro-text:hover {
+            border-color: rgba(226, 53, 53, 0.8);
+            background: rgba(226, 53, 53, 0.1);
+            transform: scale(1.05);
+        }
+
+        .intro.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        @keyframes introPulse {
+            0%, 100% { 
+                opacity: 1; 
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+            50% { 
+                opacity: 0.7; 
+                transform: scale(1.05);
+                text-shadow: 0 0 20px rgba(226, 53, 53, 0.8);
+            }
+        }
+
+        #sound-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            font-size: 1.3rem;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        #sound-toggle:hover {
+            background: rgba(226, 53, 53, 0.2);
+            border-color: rgba(226, 53, 53, 0.8);
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(226, 53, 53, 0.4);
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(226, 53, 53, 0.6);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #ff4d4d, #ff6b6b, #ff4d4d);
+            z-index: 2001;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            html, body {
+                overflow: auto;
+            }
+
+            h1 {
+                font-size: 8vw;
+            }
+
+            p {
+                font-size: 4.5vw;
+            }
+
+            .avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .socials {
+                gap: 15px;
+            }
+
+            .socials a {
+                font-size: 1.5rem;
+                width: 50px;
+                height: 50px;
+            }
+
+            .intro-text {
+                font-size: 5vw;
+                padding: 15px;
+            }
+
+            #sound-toggle {
+                bottom: 15px;
+                right: 15px;
+                padding: 12px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Animations supplémentaires */
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .bounce {
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+<style>
+            @keyframes ripple {
+                0% {
+                    transform: scale(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        </style></head>
+<body>
+
+    <div class="loading-bar" id="loading-bar" style="width: 100%; opacity: 0;"></div>
+
+    <video id="background" autoplay="" muted="" loop="" playsinline="">
+        <source src="assets/background.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la vidéo HTML5.
+    </video>
+
+    <audio id="audio" loop="">
+        <source src="assets/audio.mp3" type="audio/mp3">
+        Votre navigateur ne supporte pas l'élément audio.
+    </audio>
+
+    <div class="overlay"></div>
+
+    <div class="floating-particles" id="particles"><div class="particle" style="left: 82.3105%; animation-duration: 4.26749s; animation-delay: 1.80205s;"></div><div class="particle" style="left: 93.5785%; animation-duration: 3.21445s; animation-delay: 1.60865s;"></div><div class="particle" style="left: 23.6092%; animation-duration: 3.21415s; animation-delay: 1.33777s;"></div><div class="particle" style="left: 75.0641%; animation-duration: 5.527s; animation-delay: 1.79277s;"></div><div class="particle" style="left: 24.1272%; animation-duration: 5.88951s; animation-delay: 0.262199s;"></div><div class="particle" style="left: 0.0827441%; animation-duration: 5.46057s; animation-delay: 1.6046s;"></div><div class="particle" style="left: 33.8392%; animation-duration: 3.09579s; animation-delay: 1.50685s;"></div><div class="particle" style="left: 55.6829%; animation-duration: 4.69025s; animation-delay: 0.79397s;"></div><div class="particle" style="left: 77.6208%; animation-duration: 4.2009s; animation-delay: 0.203354s;"></div><div class="particle" style="left: 79.1026%; animation-duration: 4.44568s; animation-delay: 0.315451s;"></div><div class="particle" style="left: 5.3622%; animation-duration: 3.97032s; animation-delay: 1.68221s;"></div><div class="particle" style="left: 48.4697%; animation-duration: 5.66219s; animation-delay: 0.724879s;"></div><div class="particle" style="left: 85.031%; animation-duration: 3.14143s; animation-delay: 0.777522s;"></div><div class="particle" style="left: 54.6344%; animation-duration: 4.01708s; animation-delay: 0.484973s;"></div><div class="particle" style="left: 56.4914%; animation-duration: 5.45689s; animation-delay: 1.02172s;"></div><div class="particle" style="left: 56.9147%; animation-duration: 3.78946s; animation-delay: 1.24683s;"></div><div class="particle" style="left: 41.6586%; animation-duration: 3.03993s; animation-delay: 1.85613s;"></div><div class="particle" style="left: 53.3494%; animation-duration: 3.30643s; animation-delay: 0.592269s;"></div><div class="particle" style="left: 19.1048%; animation-duration: 4.03816s; animation-delay: 1.24355s;"></div><div class="particle" style="left: 71.3077%; animation-duration: 5.5029s; animation-delay: 1.90163s;"></div></div>
+
+    <div class="content" id="main-content" style="transform: translate(-4.625px, -9.35919px);">
+        <div class="avatar-container">
+            <div class="paint-splash">
+                <div class="paint-drop"></div>
+                <div class="paint-drop"></div>
+                <div class="paint-drop"></div>
+                <div class="paint-drop"></div>
+                <div class="paint-drop"></div>
+                <div class="paint-drop"></div>
+                <div class="paint-drop"></div>
+                <div class="paint-drop"></div>
+            <div class="paint-drop" style="position: absolute; left: 76.7223px; top: 40.7889px; width: 28.0554px; height: 22.4443px; animation-delay: 1.41894s; animation-duration: 2.47781s;"></div><div class="paint-drop" style="position: absolute; left: 35.3162px; top: 136.847px; width: 27.5609px; height: 22.0487px; animation-delay: 1.75465s; animation-duration: 3.9438s;"></div><div class="paint-drop" style="position: absolute; left: 39.3181px; top: 80.3494px; width: 20.0329px; height: 16.0263px; animation-delay: 0.378661s; animation-duration: 2.62966s;"></div><div class="paint-drop" style="position: absolute; left: 50.66px; top: 167.59px; width: 15.3811px; height: 12.3049px; animation-delay: 1.11788s; animation-duration: 2.13478s;"></div><div class="paint-drop" style="position: absolute; left: 152.285px; top: 161.99px; width: 16.7004px; height: 13.3603px; animation-delay: 1.85899s; animation-duration: 3.59153s;"></div></div>
+            <img src="./Great T_files/avatar.png" alt="Avatar de profil" class="avatar">
+        </div>
+        <h1 id="main-title" class="" data-text="Great THUG">Great THUG</h1>
+        <p id="citation-text" class="">I don't seek power - I am power.</p>
+        <div class="socials">
+            <a href="https://github.com/paulafredo" target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub" class="">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.tiktok.com/@thug.4ff" target="_blank" rel="noopener noreferrer" aria-label="Profil TikTok" class="">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://www.youtube.com/@thug.4ff" target="_blank" rel="noopener noreferrer" aria-label="Chaîne YouTube" class="">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://discord.gg/BhQk4q3JGJ" target="_blank" rel="noopener noreferrer" aria-label="Serveur Discord" class="">
+                <i class="fab fa-discord"></i>
+            </a>
+            <a href="https://t.me/thug4ff" target="_blank" rel="noopener noreferrer" aria-label="Canal Telegram" class="">
+                <i class="fab fa-telegram"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="intro fade-out" id="intro">
+        <div class="intro-text">Click to enter</div>
+    </div>
+
+    <button id="sound-toggle" aria-label="Activer/Désactiver le son">
+        <i class="fas fa-volume-up"></i>
+    </button>
+
+    <!-- Scripts supplémentaires -->
+    <script src="./Great T_files/config.js.download"></script>
+    <script src="./Great T_files/animations.js.download"></script>
+    
+    <script>
+        // Éléments DOM
+        const audio = document.getElementById("audio");
+        const toggleBtn = document.getElementById("sound-toggle");
+        const icon = toggleBtn.querySelector("i");
+        const intro = document.getElementById("intro");
+        const video = document.getElementById("background");
+        const loadingBar = document.getElementById("loading-bar");
+        const particlesContainer = document.getElementById("particles");
+
+        const titleElement = document.getElementById("main-title");
+        const citationElement = document.getElementById("citation-text");
+
+        const originalTitleText = "Great THUG";
+        const originalCitationText = "I don't seek power - I am power.";
+
+        let isPlaying = false;
+        let particles = [];
+
+        // Barre de chargement
+        function updateLoadingBar(progress) {
+            loadingBar.style.width = progress + '%';
+        }
+
+        // Création des particules flottantes
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            particlesContainer.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 6000);
+        }
+
+        // Création de gouttes de peinture aléatoires
+        function createRandomPaintDrop() {
+            const paintSplash = document.querySelector('.paint-splash');
+            if (!paintSplash) return;
+
+            const paintDrop = document.createElement('div');
+            paintDrop.className = 'paint-drop';
+            
+            // Position aléatoire autour de l'avatar
+            const angle = Math.random() * 360;
+            const distance = 60 + Math.random() * 40; // Entre 60 et 100px du centre
+            const x = 100 + Math.cos(angle * Math.PI / 180) * distance;
+            const y = 100 + Math.sin(angle * Math.PI / 180) * distance;
+            
+            // Taille aléatoire
+            const size = 15 + Math.random() * 25; // Entre 15 et 40px
+            
+            paintDrop.style.position = 'absolute';
+            paintDrop.style.left = x + 'px';
+            paintDrop.style.top = y + 'px';
+            paintDrop.style.width = size + 'px';
+            paintDrop.style.height = (size * 0.8) + 'px';
+            paintDrop.style.animationDelay = Math.random() * 2 + 's';
+            paintDrop.style.animationDuration = (2 + Math.random() * 2) + 's';
+            
+            paintSplash.appendChild(paintDrop);
+            
+            // Suppression après l'animation
+            setTimeout(() => {
+                if (paintDrop.parentNode) {
+                    paintDrop.remove();
+                }
+            }, 4000);
+        }
+
+        function startParticleSystem() {
+            setInterval(createParticle, 300);
+            // Démarrage des gouttes de peinture aléatoires
+            setInterval(createRandomPaintDrop, 800);
+        }
+
+        // Animation du titre dans l'onglet
+        const titleFrames = [
+            "G", "Gr", "Gre", "Grea", "Great", "Great ",
+            "Great T", "Great TH", "Great THU", "Great THUG",
+            "Great THUG", "Great THUG", "Great THUG"
+        ];
+        let titleIndex = 0;
+
+        function animateTitle() {
+            document.title = titleFrames[titleIndex];
+            titleIndex = (titleIndex + 1) % titleFrames.length;
+            setTimeout(animateTitle, 200);
+        }
+
+        // Animation du texte lettre par lettre
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Effets sonores et visuels
+        function playMedia(mediaElement) {
+            mediaElement.play().catch(err => {
+                console.warn(`Lecture bloquée:`, err);
+            });
+        }
+
+        function addClickEffect(event) {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.left = event.clientX - 10 + 'px';
+            ripple.style.top = event.clientY - 10 + 'px';
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(226, 53, 53, 0.6)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.zIndex = '9999';
+            ripple.style.animation = 'ripple 0.6s ease-out';
+            
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        // Gestionnaire du bouton son
+        toggleBtn.addEventListener("click", () => {
+            if (isPlaying) {
+                audio.pause();
+                icon.className = "fas fa-volume-mute";
+            } else {
+                playMedia(audio);
+                icon.className = "fas fa-volume-up";
+            }
+            isPlaying = !isPlaying;
+            toggleBtn.classList.add('bounce');
+            setTimeout(() => toggleBtn.classList.remove('bounce'), 600);
+        });
+
+        // Gestionnaire de l'intro
+        intro.addEventListener("click", () => {
+            // Animation de sortie
+            intro.classList.add("fade-out");
+            
+            // Barre de chargement
+            let progress = 0;
+            const loadingInterval = setInterval(() => {
+                progress += 2;
+                updateLoadingBar(progress);
+                if (progress >= 100) {
+                    clearInterval(loadingInterval);
+                    setTimeout(() => {
+                        loadingBar.style.opacity = '0';
+                    }, 500);
+                }
+            }, 30);
+
+            // Configuration audio
+            audio.volume = 0.05;
+            playMedia(audio);
+            playMedia(video);
+
+            isPlaying = true;
+            icon.className = "fas fa-volume-up";
+
+            // Animation du contenu
+            setTimeout(() => {
+                typeWriter(titleElement, originalTitleText, 150);
+                setTimeout(() => {
+                    typeWriter(citationElement, originalCitationText, 80);
+                }, 1000);
+            }, 500);
+
+            // Démarrage des animations
+            animateTitle();
+            startParticleSystem();
+
+            // Initialisation des animations avancées
+            initAdvancedAnimations();
+            setTimeout(() => {
+                startAdvancedAnimations();
+            }, 1000);
+
+            // Effet de clic
+            document.addEventListener('click', addClickEffect);
+        });
+
+        // Effets de survol pour les liens sociaux
+        document.querySelectorAll('.socials a').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                link.classList.add('shake');
+            });
+            
+            link.addEventListener('mouseleave', () => {
+                link.classList.remove('shake');
+            });
+        });
+
+        // Animation CSS pour l'effet ripple
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                0% {
+                    transform: scale(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Préchargement des ressources
+        window.addEventListener('load', () => {
+            updateLoadingBar(100);
+        });
+
+        // Gestion des erreurs de média
+        video.addEventListener('error', () => {
+            console.warn('Erreur de chargement de la vidéo');
+        });
+
+        audio.addEventListener('error', () => {
+            console.warn('Erreur de chargement de l\'audio');
+        });
+    </script>
+
+
+<div class="scanlines"></div><div class="vignette"></div><div class="screen-distortion"></div><div class="fire-particle" style="left: 519.499px; animation-duration: 3.12943s; animation-delay: 1.41677s;"></div><div class="fire-particle" style="left: 124.147px; animation-duration: 3.50358s; animation-delay: 1.60057s;"></div><div class="fire-particle" style="left: 1131.23px; animation-duration: 3.53813s; animation-delay: 1.56746s;"></div><div class="fire-particle" style="left: 627.214px; animation-duration: 2.98155s; animation-delay: 0.393306s;"></div><div class="fire-particle" style="left: 622.645px; animation-duration: 3.40477s; animation-delay: 0.930579s;"></div><div class="fire-particle" style="left: 416.862px; animation-duration: 2.04688s; animation-delay: 0.317306s;"></div><div class="fire-particle" style="left: 412.832px; animation-duration: 2.48508s; animation-delay: 1.50976s;"></div><div class="fire-particle" style="left: 825.555px; animation-duration: 3.93596s; animation-delay: 0.90243s;"></div><div class="fire-particle" style="left: 1050.74px; animation-duration: 3.61465s; animation-delay: 1.36785s;"></div><div class="fire-particle" style="left: 1211.73px; animation-duration: 2.11357s; animation-delay: 1.491s;"></div><div class="fire-particle" style="left: 539.23px; animation-duration: 2.51073s; animation-delay: 0.13204s;"></div><div class="fire-particle" style="left: 474.111px; animation-duration: 2.5006s; animation-delay: 0.0360382s;"></div><div class="fire-particle" style="left: 1165.97px; animation-duration: 3.99132s; animation-delay: 1.85064s;"></div><div class="advanced-particle" style="left: 502px; top: 351px; animation-duration: 2.24659s;"></div><div class="advanced-particle" style="left: 504px; top: 345px; animation-duration: 2.78148s;"></div><div class="advanced-particle" style="left: 506px; top: 334px; animation-duration: 1.16514s;"></div><div class="advanced-particle" style="left: 514px; top: 289px; animation-duration: 2.38826s;"></div><div class="advanced-particle" style="left: 514px; top: 285px; animation-duration: 2.28749s;"></div><div class="advanced-particle" style="left: 513px; top: 284px; animation-duration: 1.17924s;"></div><div class="advanced-particle" style="left: 512px; top: 281px; animation-duration: 1.39022s;"></div><div class="fire-particle" style="left: 1271.92px; animation-duration: 3.99241s; animation-delay: 0.13296s;"></div><div class="advanced-particle" style="left: 510px; top: 271px; animation-duration: 2.33755s;"></div><div class="advanced-particle" style="left: 488px; top: 230px; animation-duration: 2.827s;"></div><div class="advanced-particle" style="left: 450px; top: 166px; animation-duration: 2.26881s;"></div><div class="advanced-particle" style="left: 367px; top: 56px; animation-duration: 2.87389s;"></div><div class="advanced-particle" style="left: 344px; top: 19px; animation-duration: 2.09626s;"></div><div class="fire-particle" style="left: 957.102px; animation-duration: 2.79062s; animation-delay: 1.07758s;"></div><div class="fire-particle" style="left: 483.918px; animation-duration: 3.81416s; animation-delay: 1.05399s;"></div><div class="fire-particle" style="left: 1130.09px; animation-duration: 2.73869s; animation-delay: 0.410415s;"></div><div class="fire-particle" style="left: 76.9919px; animation-duration: 2.00876s; animation-delay: 0.756198s;"></div><div class="fire-particle" style="left: 1114.51px; animation-duration: 3.77214s; animation-delay: 0.995273s;"></div><div class="fire-particle" style="left: 1224.44px; animation-duration: 2.94019s; animation-delay: 1.41319s;"></div></body></html>
